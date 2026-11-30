@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from enum import Enum
+from datetime import datetime
 
 app = FastAPI(
 title="Backend Dashboard Pengguna",
@@ -53,6 +54,7 @@ class UserOut(BaseModel):
     email: str
     peran: PeranPengguna = PeranPengguna.anggota
     alamat: Optional[Alamat] = None
+    dibuat_pada: str
 
 users_db = [
     {
@@ -151,7 +153,25 @@ def tambah_pengguna(user: UserIn):
     pengguna_baru = {
         "id": id_baru,
         **user.model_dump(),
+        "dibuat_pada": datetime.now().isoformat(),
     }
     users_db.append(pengguna_baru)
     return pengguna_baru
+class PesanRespons(BaseModel):
+    pesan: str
+
+
+@app.delete(
+    "/users/{user_id}",
+    tags=["Users"],
+    response_model=PesanRespons,
+    summary="Hapus pengguna",
+    description="Menghapus satu pengguna berdasarkan id atau mengembalikan 404 jika tidak ditemukan.",
+)
+def hapus_pengguna(user_id: int):
+    for index, user in enumerate(users_db):
+        if user["id"] == user_id:
+            users_db.pop(index)
+            return {"pesan": f"Pengguna dengan id {user_id} berhasil dihapus"}
+    raise HTTPException(status_code=404, detail="Pengguna tidak ditemukan")
 
