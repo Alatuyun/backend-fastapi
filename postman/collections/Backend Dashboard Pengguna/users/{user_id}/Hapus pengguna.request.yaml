@@ -1,0 +1,30 @@
+$kind: http-request
+description: Menghapus satu pengguna berdasarkan id atau mengembalikan 404 jika tidak ditemukan.
+url: "{{baseUrl}}/users/:user_id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: user_id
+    value: "6153"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "title": "User Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/Hapus pengguna.resources/examples
+order: 2000

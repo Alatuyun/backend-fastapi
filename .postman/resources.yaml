@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: ""
+
+localResources:
+  specs:
+    - ../postman/specs/Backend Dashboard Pengguna/index.json
+resourceNameMappings:
+  specs:
+    - ../postman/specs/Backend Dashboard Pengguna/index.json: Backend Dashboard Pengguna

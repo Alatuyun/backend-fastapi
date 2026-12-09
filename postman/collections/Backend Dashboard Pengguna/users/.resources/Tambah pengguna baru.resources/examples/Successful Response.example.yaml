@@ -1,0 +1,99 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "string",
+        "username": "string",
+        "email": "string",
+        "password": "string",
+        "peran": "admin",
+        "alamat": null
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4534,
+        "name": "string",
+        "username": "string",
+        "email": "string",
+        "dibuat_pada": "string",
+        "peran": "admin",
+        "alamat": {
+          "kota": "string",
+          "kode_pos": "string"
+        }
+      }
+    $type: |-
+      {
+        "title": "UserOut",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "peran": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "anggota"
+            ],
+            "title": "PeranPengguna"
+          },
+          "alamat": {
+            "type": "object",
+            "title": "Alamat",
+            "properties": {
+              "kota": {
+                "type": "string",
+                "title": "Kota"
+              },
+              "kode_pos": {
+                "type": "string",
+                "title": "Kode Pos"
+              }
+            },
+            "required": [
+              "kota",
+              "kode_pos"
+            ]
+          },
+          "dibuat_pada": {
+            "type": "string",
+            "title": "Dibuat Pada"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "username",
+          "email",
+          "dibuat_pada"
+        ]
+      }
+order: 1000

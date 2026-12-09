@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/users/:user_id"
+  method: DELETE
+  headers:
+    Accept: application/json
+  pathVariables:
+    user_id: "6153"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "pesan": "string"
+      }
+    $type: |-
+      {
+        "title": "PesanRespons",
+        "type": "object",
+        "properties": {
+          "pesan": {
+            "type": "string",
+            "title": "Pesan"
+          }
+        },
+        "required": [
+          "pesan"
+        ]
+      }
+order: 1000
